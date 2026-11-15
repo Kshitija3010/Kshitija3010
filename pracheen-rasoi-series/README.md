@@ -11,8 +11,8 @@ Each is delivered in 16:9 and as a Short (9:16), with thumbnails for both and Hi
 | # | Episode | Shorts (9:16) | Regular (16:9) | Thumbnail | Subtitles |
 |---|---|---|---|---|---|
 | 1 | **दुनिया की पहली रोटी** · Jordan, 14,400 years ago | [▶ Short](01-pehli-roti-shorts.mp4) | [▶ Video](01-pehli-roti-16x9.mp4) | [16:9](01-pehli-roti-16x9-thumbnail.jpg) · [9:16](01-pehli-roti-shorts-thumbnail.jpg) | [.srt](01-pehli-roti.srt) |
-| 2 | 4,500 साल पुरानी करी · Harappa | coming next | | | |
-| 3 | हड़प्पा के लड्डू · Binjor, Rajasthan | | | | |
+| 2 | **4,500 साल पुरानी करी** · Farmana (Harappan), ~2600–2200 BCE | [▶ Short](02-purani-curry-shorts.mp4) | [▶ Video](02-purani-curry-16x9.mp4) | [16:9](02-purani-curry-16x9-thumbnail.jpg) · [9:16](02-purani-curry-shorts-thumbnail.jpg) | [.srt](02-purani-curry.srt) |
+| 3 | हड़प्पा के लड्डू · Binjor, Rajasthan | coming next | | | |
 | 4 | पहली लिखी हुई रेसिपी · Mesopotamia | | | | |
 | 5 | बीयर से बनी सभ्यता · Sumer | | | | |
 | 6 | 4,000 साल पुराने नूडल्स · Lajia, China | | | | |
@@ -25,6 +25,8 @@ Each is delivered in 16:9 and as a Short (9:16), with thumbnails for both and Hi
 
 **Ep 1, the story:** everyone assumes farming came first and bread after. But 14,400 years ago, Natufian hunter-gatherers at Shubayqa in Jordan's Black Desert ground wild einkorn and club-rush tubers, kneaded the flour and baked flatbread on the stones of their fireplace, at least 4,000 years before farming. The page ends with the arrow reversed: रोटी → खेती?
 
+**Ep 2, the story:** the oldest known curry was cooked in India. At Farmana in Haryana, a Harappan settlement of about 4,500 years ago, archaeologists found cooking pots that looked empty. Under the microscope, the crust held starch grains, and each plant's grain has its own shape, like a fingerprint. The grains came from turmeric, ginger and eggplant. Crumbs of food were also found in the crust on people's teeth. Turmeric, ginger and eggplant add up to a curry, so it is called the world's oldest "proto-curry".
+
 **Uploading:** titles, descriptions, tags and pinned comments are in [YOUTUBE.md](YOUTUBE.md). For a Short, pick the thumbnail-card frame (~5.5 s) as the cover.
 
-Facts and sources: [source/FACTS.md](source/FACTS.md) · Plan: [source/TREATMENT.md](source/TREATMENT.md) · Credits: [source/CREDITS](source/CREDITS) · Rebuild: copy `source/` into a Lemo-Opuscar clone as `films/kv-food/`, then run `sh films/kv-food/build.sh` (it regenerates the voice and the intro from `logo_src.png`).
+Facts and sources: Ep 1 [source/FACTS.md](source/FACTS.md) · Ep 2 [source-ep2/FACTS.md](source-ep2/FACTS.md) · Plans: [Ep 1](source/TREATMENT.md) · [Ep 2](source-ep2/TREATMENT.md) · Credits: [source/CREDITS](source/CREDITS) · Rebuild: copy `source/` into a Lemo-Opuscar clone as `films/kv-food/`, then run `sh films/kv-food/build.sh` (it regenerates the voice and the intro from `logo_src.png`). Ep 2: copy `source-ep2/` as `films/kv-food2/` next to it (it reuses Ep 1's intro) and run `sh films/kv-food2/build.sh`.
