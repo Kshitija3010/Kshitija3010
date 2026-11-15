@@ -1,0 +1,5 @@
+# प्राचीन रसोई · Ep 3 · हड़प्पा के लड्डू: Treatment
+
+Same channel format and style as Ep 1–2 (Tablet Sketch Explainer, Hindi, 16:9 + 9:16, Kathaverse intro, thumbnail card, corner logo, end card).
+
+**Structure:** a find, then a lab, then a mystery. The question ("4,600 साल पुराने लड्डू?") → the map (Rajasthan, the Thar, the Pakistan border, Binjor 4MSR) → the dig: a trench with its layers, seven laddoos, "2017", "लगभग 2600 ई.पू.", and the fallen wall that kept them safe → a laddoo cut in half, full of specks ("अंदर क्या है?") → the lens: barley, wheat, chickpea, oilseeds and, most of all, moong, each also laid out in a row of little heaps ("सबसे ज़्यादा!") → "भरपूर प्रोटीन" → what was found with them: bull figurines, a copper adze, a seal → the mystery, as two checkboxes: "पूजा का प्रसाद?" and "ताक़त वाला खाना?", then "शायद दोनों!" → the turn to today: a thali with golden laddoos and a diya ("आज भी") → "मोटा अनाज + दाल = हेल्दी स्नैक" → the whole page → end card (next: पहली लिखी हुई रेसिपी).

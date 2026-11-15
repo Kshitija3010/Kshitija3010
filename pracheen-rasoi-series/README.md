@@ -12,8 +12,8 @@ Each is delivered in 16:9 and as a Short (9:16), with thumbnails for both and Hi
 |---|---|---|---|---|---|
 | 1 | **दुनिया की पहली रोटी** · Jordan, 14,400 years ago | [▶ Short](01-pehli-roti-shorts.mp4) | [▶ Video](01-pehli-roti-16x9.mp4) | [16:9](01-pehli-roti-16x9-thumbnail.jpg) · [9:16](01-pehli-roti-shorts-thumbnail.jpg) | [.srt](01-pehli-roti.srt) |
 | 2 | **4,500 साल पुरानी करी** · Farmana (Harappan), ~2600–2200 BCE | [▶ Short](02-purani-curry-shorts.mp4) | [▶ Video](02-purani-curry-16x9.mp4) | [16:9](02-purani-curry-16x9-thumbnail.jpg) · [9:16](02-purani-curry-shorts-thumbnail.jpg) | [.srt](02-purani-curry.srt) |
-| 3 | हड़प्पा के लड्डू · Binjor, Rajasthan | coming next | | | |
-| 4 | पहली लिखी हुई रेसिपी · Mesopotamia | | | | |
+| 3 | **हड़प्पा के लड्डू** · 4MSR (Binjor), Rajasthan, ~2600 BCE | [▶ Short](03-harappa-laddoo-shorts.mp4) | [▶ Video](03-harappa-laddoo-16x9.mp4) | [16:9](03-harappa-laddoo-16x9-thumbnail.jpg) · [9:16](03-harappa-laddoo-shorts-thumbnail.jpg) | [.srt](03-harappa-laddoo.srt) |
+| 4 | पहली लिखी हुई रेसिपी · Mesopotamia | coming next | | | |
 | 5 | बीयर से बनी सभ्यता · Sumer | | | | |
 | 6 | 4,000 साल पुराने नूडल्स · Lajia, China | | | | |
 | 7 | चॉकलेट: देवताओं का पेय · Ecuador → Maya | | | | |
@@ -27,6 +27,8 @@ Each is delivered in 16:9 and as a Short (9:16), with thumbnails for both and Hi
 
 **Ep 2, the story:** the oldest known curry was cooked in India. At Farmana in Haryana, a Harappan settlement of about 4,500 years ago, archaeologists found cooking pots that looked empty. Under the microscope, the crust held starch grains, and each plant's grain has its own shape, like a fingerprint. The grains came from turmeric, ginger and eggplant. Crumbs of food were also found in the crust on people's teeth. Turmeric, ginger and eggplant add up to a curry, so it is called the world's oldest "proto-curry".
 
+**Ep 3, the story:** in 2017, archaeologists digging at 4MSR (Binjor), a Harappan site in Rajasthan near the Pakistan border, found seven laddoos about 4,600 years old. A fallen structure had kept them safe. Under the microscope, scientists found barley, wheat, chickpea and oilseeds, and mostly moong dal, so they were packed with protein. Bull figurines, a copper adze and a Harappan seal lay nearby. Were they an offering, or a quick energy food? Perhaps both. And we still offer laddoos in worship today.
+
 **Uploading:** titles, descriptions, tags and pinned comments are in [YOUTUBE.md](YOUTUBE.md). For a Short, pick the thumbnail-card frame (~5.5 s) as the cover.
 
-Facts and sources: Ep 1 [source/FACTS.md](source/FACTS.md) · Ep 2 [source-ep2/FACTS.md](source-ep2/FACTS.md) · Plans: [Ep 1](source/TREATMENT.md) · [Ep 2](source-ep2/TREATMENT.md) · Credits: [source/CREDITS](source/CREDITS) · Rebuild: copy `source/` into a Lemo-Opuscar clone as `films/kv-food/`, then run `sh films/kv-food/build.sh` (it regenerates the voice and the intro from `logo_src.png`). Ep 2: copy `source-ep2/` as `films/kv-food2/` next to it (it reuses Ep 1's intro) and run `sh films/kv-food2/build.sh`.
+Facts and sources: Ep 1 [source/FACTS.md](source/FACTS.md) · Ep 2 [source-ep2/FACTS.md](source-ep2/FACTS.md) · Ep 3 [source-ep3/FACTS.md](source-ep3/FACTS.md) · Plans: [Ep 1](source/TREATMENT.md) · [Ep 2](source-ep2/TREATMENT.md) · [Ep 3](source-ep3/TREATMENT.md) · Credits: [source/CREDITS](source/CREDITS) · Rebuild: copy `source/` into a Lemo-Opuscar clone as `films/kv-food/`, then run `sh films/kv-food/build.sh` (it regenerates the voice and the intro from `logo_src.png`). Ep 2: copy `source-ep2/` as `films/kv-food2/` next to it (it reuses Ep 1's intro) and run `sh films/kv-food2/build.sh`; Ep 3 likewise from `source-ep3/` as `films/kv-food3/`.
