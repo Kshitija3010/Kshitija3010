@@ -82,14 +82,23 @@ const ICONS = {
 };
 // Source photos are 1080x1350; skip the top 140px (old strip + watermark).
 const TOP = 140, SW = 1080, SH = 1350;
-function place(id, src, fx, fy){
+// o = {src, fx, fy, top?} or {src, rect:[x,y,w,h]} (rect = exact source region to fill the box)
+function place(id, o){
   const box = document.getElementById(id);
   const w = box.clientWidth, h = box.clientHeight;
-  const s = Math.max(w/SW, h/(SH-TOP));
-  const img = new Image(); img.className='ph'; img.src = src;
+  const img = new Image(); img.className='ph'; img.src = o.src;
+  let s, left, top;
+  if (o.rect){
+    const [rx, ry, rw, rh] = o.rect;
+    s = Math.max(w/rw, h/rh);
+    left = -rx*s - (rw*s - w)/2; top = -ry*s - (rh*s - h)/2;
+  } else {
+    const T = o.top ?? TOP;
+    s = Math.max(w/SW, h/(SH-T));
+    left = -(SW*s - w)*o.fx; top = -(T*s) - ((SH-T)*s - h)*o.fy;
+  }
   img.style.width = SW*s+'px'; img.style.height = SH*s+'px';
-  img.style.left = -(SW*s - w)*fx + 'px';
-  img.style.top = -(TOP*s) - ((SH-TOP)*s - h)*fy + 'px';
+  img.style.left = left+'px'; img.style.top = top+'px';
   box.prepend(img);
 }
 const P = JSON.parse(decodeURIComponent(location.hash.slice(1)));
@@ -99,10 +108,10 @@ document.getElementById('c1').textContent = P.tiles[0].cap;
 document.getElementById('c2').textContent = P.tiles[1].cap;
 document.getElementById('noteTitle').innerHTML = P.noteTitle;
 document.getElementById('noteText').textContent = P.noteText;
-place('hero', P.hero.src, P.hero.fx, P.hero.fy);
-place('t1', P.tiles[0].src, P.tiles[0].fx, P.tiles[0].fy);
-place('t2', P.tiles[1].src, P.tiles[1].fx, P.tiles[1].fy);
-place('flat', P.flat.src, P.flat.fx, P.flat.fy);
+place('hero', P.hero);
+place('t1', P.tiles[0]);
+place('t2', P.tiles[1]);
+place('flat', P.flat);
 </script>
 </body>
 </html>

@@ -35,6 +35,24 @@ const products = {
       halfup: { title: 'Korean Flower<br>Hair Clip', noteTitle: 'Soft, Classy<br>&amp; Timeless', noteText: 'Style it for weddings, pujas or everyday grace.' },
     },
   },
+  bow: {
+    // These photos have smudges near the top, so crop more off.
+    top: { openhair: 230, bun: 250, halfup: 260 },
+    focus: { openhair: [0.33, 0.1, 0.4, 0.05], bun: [0.64, 0.3, 0.6, 0.35], halfup: [0.4, 0.05, 0.45, 0.05] },
+    // No close-up photo of this clip yet: zoom into the low-bun photo instead.
+    closeup: { from: 'bun', rect: [535, 409, 400, 318] },
+    feats: [
+      ['sparkle', 'Pink Blossom &amp;<br>Polka-Dot Bow'],
+      ['gem', 'Pearls &amp;<br>Sparkling Stones'],
+      ['heart', 'Perfect for Everyday<br>&amp; Festive Looks'],
+      ['gift', 'Great for<br>Gifting'],
+    ],
+    pins: {
+      openhair: { title: 'Cute Pink Bow<br>Hair Clip', noteTitle: 'Bows, Blooms<br>&amp; Pearls', noteText: 'One pretty clip, every hairstyle.' },
+      bun: { title: 'Pearl &amp; Bow<br>Hair Clip', noteTitle: 'Sweet Little<br>Details', noteText: 'A pink blossom, a pearl cluster and a polka-dot bow, set in gold.' },
+      halfup: { title: 'Korean Bow<br>Hair Clip', noteTitle: 'Soft, Sweet<br>&amp; Girly', noteText: 'Style it for college, brunch or festive days.' },
+    },
+  },
 };
 
 const LOOKS = { openhair: 'Open hair', bun: 'Low bun', halfup: 'Half-up' };
@@ -47,9 +65,9 @@ function build(name) {
     out: path.join('out', name, FILES[look]),
     feats: p.feats,
     ...p.pins[look],
-    hero: { src: src(look), fx: f[look][0], fy: f[look][1] },
-    tiles: ORDER[look].map(k => ({ src: src(k), fx: f[k][2], fy: f[k][3], cap: LOOKS[k] })),
-    flat: { src: src('flatlay'), fx: f.flat[0], fy: f.flat[1] },
+    hero: { src: src(look), fx: f[look][0], fy: f[look][1], top: p.top?.[look] },
+    tiles: ORDER[look].map(k => ({ src: src(k), fx: f[k][2], fy: f[k][3], top: p.top?.[k], cap: LOOKS[k] })),
+    flat: p.closeup ? { src: src(p.closeup.from), rect: p.closeup.rect } : { src: src('flatlay'), fx: f.flat[0], fy: f.flat[1] },
   }));
 }
 
