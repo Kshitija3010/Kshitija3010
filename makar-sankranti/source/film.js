@@ -35,12 +35,12 @@ const LAY = {
   h: { W: 1920, H: 1080, hdr: { x: 104, y: 190, size: 140 }, chip: { x: 110, y: 262 }, bug: { x: 1805, y: 115, r: 78 },
     seal: { x: 1530, y: 600, r: 150 }, sun: { x: 1120, y: 700, r: 190 }, wheel: { x: 1240, y: 590, R: 330, es: 104 },
     arcs: { x: 1080, y: 860, rx: 640, ry: [330, 470, 610] }, top: { x: 330, y: 700, s: 1.5 }, ground: [.80, .86, .91],
-    cards: { cols: 4, x: 150, y: 370, w: 380, h: 400, gx: 40, gy: 0 }, ring: { x: 640, y: 480, R: 330, es: 120, lr: 225 },
+    cards: { cols: 3, x: 140, y: 320, w: 520, h: 255, gx: 40, gy: 26, ws: 84 }, ring: { x: 640, y: 480, R: 330, es: 120, lr: 225 },
     txt: { x: 1110, w: 700, bub: 210, fol: 640, nxt: 820 }, sub: { bottom: 0, w: 1640, fs: 42 } },
   v: { W: 1080, H: 1920, hdr: { x: 80, y: 330, size: 132 }, chip: { x: 86, y: 404 }, bug: { x: 960, y: 150, r: 80 },
     seal: { x: 820, y: 1180, r: 135 }, sun: { x: 540, y: 1150, r: 170 }, wheel: { x: 540, y: 1090, R: 330, es: 100 },
     arcs: { x: 540, y: 1420, rx: 470, ry: [260, 380, 500] }, top: { x: 240, y: 1200, s: 1.25 }, ground: [.72, .77, .81],
-    cards: { cols: 2, x: 70, y: 620, w: 450, h: 340, gx: 40, gy: 40 }, ring: { x: 540, y: 720, R: 290, es: 106, lr: 195 },
+    cards: { cols: 2, x: 70, y: 480, w: 450, h: 250, gx: 40, gy: 26, ws: 78 }, ring: { x: 540, y: 720, R: 290, es: 106, lr: 195 },
     txt: { x: 70, w: 940, bub: 1090, fol: 1280, nxt: 300 }, sub: { bottom: 360, w: 960, fs: 42 } },
 };
 function kite(x, y, s) { const p = new Path2D(); p.addPath(polyPath([[x, y - 34 * s], [x + 26 * s, y], [x, y + 34 * s], [x - 26 * s, y]])); p.addPath(thick([[x, y + 34 * s], [x - 18 * s, y + 80 * s], [x + 10 * s, y + 120 * s]], 4 * s)); return p; }
@@ -103,17 +103,17 @@ function uttarPrint() {
     chips: [{ pull: 'ep', text: 'दिन लंबे होने लगते हैं' }, { pull: 'cq', text: 'संक्रांति: करीब 3 हफ़्ते बाद?', line: 1 }, { pull: 'c1700', text: '~1,700 साल पहले: एक ही दिन', line: 2 }, { pull: 'c72', text: 'अब हर ~72 साल में 1 दिन आगे', line: 3 }],
     seal: { label: 'सबसे छोटा दिन', value: '21 दिसंबर', foot: 'सूरज उत्तर की ओर' } };
 }
-// ================= print 4: one day, many names (four cards) =================
+// ================= print 4: one day, many names (six cards) =================
 function festPrint() {
   const c = L.cards, parts = [...skyParts(13, new Path2D())];
   parts.push({ pull: 'far', ink: 'far', path: ridgeFill(H * L.ground[1], 40, 91) }, { pull: 'near', ink: 'near', path: rectPath(-BL, H * L.ground[2], W + 2 * BL, H) });
   const wm = new Path2D(); (F === 'h' ? [[.82, .2, 2], [.92, .34, 1.4]] : [[.8, .14, 1.8]]).forEach(([x, y, k]) => wm.addPath(kite(x * W, y * H, k))); parts.push({ pull: 'wm', ink: 'far', path: wm });
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < R.cards.length; i++) {
     const col = i % c.cols, row = Math.floor(i / c.cols), x = c.x + col * (c.w + c.gx), y = c.y + row * (c.h + c.gy);
     parts.push({ pull: 'c' + i, ink: 'near', path: rrect(x, y, c.w, c.h, 18) });
-    parts.push({ pull: 'c' + i, ink: i === 0 ? 'sun' : 'glow', path: i === 0 ? kite(x + c.w / 2, y + c.h * .25, .9) : star4(x + c.w / 2, y + c.h * .27, 34) });
+    parts.push({ pull: 'c' + i, ink: i === 0 ? 'sun' : 'glow', path: i === 0 ? kite(x + c.w / 2, y + c.h * .19, .52) : star4(x + c.w / 2, y + c.h * .22, 28) });
   }
-  return { parts, depth: {}, header: { ...L.hdr, text: 'एक दिन, कई नाम', size: L.hdr.size * .78 }, chips: [{ pull: 'ep', text: 'बिहू · तिळगूळ · पौष संक्रांति' }], cards: true };
+  return { parts, depth: {}, header: { ...L.hdr, text: 'एक दिन, कई नाम', size: L.hdr.size * .78 }, chips: [], cards: true };
 }
 // ================= print 5: the Kathaverse end card =================
 function followPrint() {
@@ -137,7 +137,7 @@ const P1 = { bg: [TC - 9, .1], bg2: [TC - 9, .1], ring: [bt(8, 1), .3], earth: [
 for (let i = 0; i < 12; i++) P1['r' + i] = [bt(8.6) + i * B / 3, .1];
 const P2 = { sky1: [TD - 9, .1], sky2: [TD - 9, .1], far: [TD - 9, .1], near: [TD - 9, .1], header: [bt(16, 2), .42], arc0: [bt(16, 3), .35], suna: [bt(17), .3], arc1: [bt(17, 2), .35], arc2: [bt(18), .35], uparr: [bt(18, 2), .3], ep: [bt(18, 3), .3],
   seal: [bt(21, 1), .3], slab: [bt(21, 2), .22], sval: [bt(21, 3), .25], sfoot: [bt(22, 1), .22], cq: [bt(24, 0), .3], top: [bt(25, 2), .4], topo: [bt(26, 1), .35], c1700: [bt(28, 1), .3], c72: [bt(30, 0), .3] };
-const P3 = { sky1: [TE - 9, .1], sky2: [TE - 9, .1], far: [TE - 9, .1], near: [TE - 9, .1], wm: [bt(31.5, 1), .35], header: [bt(32, 1), .42], c0: [bt(34, 1), .3], c1: [bt(34, 3), .3], c2: [bt(35, 2), .3], c3: [bt(36, 3), .35], ep: [bt(37, 3), .3] };
+const P3 = { sky1: [TE - 9, .1], sky2: [TE - 9, .1], far: [TE - 9, .1], near: [TE - 9, .1], wm: [bt(31.5, 1), .35], header: [bt(32, 1), .42], c0: [bt(34, 1), .3], c1: [bt(34, 3), .3], c2: [bt(35, 2), .3], c3: [bt(36, 0), .3], c4: [bt(36, 3), .3], c5: [bt(38, 0), .35] };
 const P4 = { bg: [TF - 9, .1], ring: [TF + B * .5, .3], plate: [TF + B, .4], bub: [bt(39, 2), .35], q: [bt(39, 3), .3], fol: [bt(42, 3), .35], folt: [bt(43, 0), .3], nxt: [bt(41, 3), .2], nxtt: [bt(42, 0), .3] };
 for (let i = 0; i < 12; i++) P4['r' + i] = [TF + B * 1.5 + i * B / 4, .1];
 const PS = [P0, P1, P2, P3, P4], STARTS = [0, TC, TD, TE, TF];
@@ -218,10 +218,10 @@ function drawPrint(S, st) {
   }
   if (S.cards) {
     const c = L.cards, wcol = pickInk(pal.near, [PAPER, pal.glow], 4.5);
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < R.cards.length; i++) {
       const p = prog('c' + i); if (p <= 0) continue;
       const col = i % c.cols, row = Math.floor(i / c.cols), x = c.x + col * (c.w + c.gx), y = c.y + row * (c.h + c.gy), word = R.cards[i], lab = R.labs[i];
-      ink(ctx, { paint: g => { const f = fitFont(g, word, c.w - 50, F === 'h' ? 92 : 84, 700, FD); g.textAlign = 'center'; g.fillText(word, x + c.w / 2, y + c.h * .72); g.font = `600 30px ${FT}`; g.fillStyle = pickInk(pal.near, [pal.glow, PAPER], 4.5); g.fillText(lab, x + c.w / 2, y + c.h * .9); } },
+      ink(ctx, { paint: g => { const f = fitFont(g, word, c.w - 50, c.ws, 700, FD); g.textAlign = 'center'; g.fillText(word, x + c.w / 2, y + c.h * .7); g.font = `600 30px ${FT}`; g.fillStyle = pickInk(pal.near, [pal.glow, PAPER], 4.5); g.fillText(lab, x + c.w / 2, y + c.h * .9); } },
         { color: wcol, reg: R2(seed + 90 + i, .9), clip: wipeR([x, y, c.w, c.h], p, 41 + i) });
       rec('card' + i, word + ' ' + lab, [x + 20, y + c.h * .5, x + c.w - 20, y + c.h * .93]);
     }
