@@ -28,7 +28,7 @@
 
 ---
 
-**Short (9:16)**: `makar-sankranti-shorts.mp4`. Pick the thumbnail-card frame (~5.5 s) as the cover.
+**Short (9:16)**: `makar-sankranti-shorts.mp4`. Pick the opening thumbnail-card frame (~0.5 s) as the cover.
 
 **Short title:**
 ```

@@ -4,7 +4,7 @@ The world's oldest foods, one sketch at a time. A Hindi series for **Kathaverse*
 [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar): pencil lines go down first, colour blocks follow, and the canvas is panned and pinched like a tablet.
 
 Every episode follows the channel format: **Kathaverse intro (5 s)** → **thumbnail card (1.5 s)** → the film, with the Kathaverse logo in the corner and a **follow end card** (comment question, "फॉलो करें · Kathaverse", the logo, next episode).
-Each is delivered in 16:9 and as a Short (9:16), with thumbnails for both and Hindi subtitles.
+Each is delivered in 16:9 and as a Short (9:16), with thumbnails for both and Hindi subtitles. The Shorts are a faster cut: no channel intro, a 1 s thumbnail-card opener, then the film at 1.2x speed (voice pitch unchanged), about 1:20–1:42 each.
 
 ![Ep 1 thumbnail](01-pehli-roti-16x9-thumbnail.jpg)
 
@@ -31,6 +31,6 @@ Each is delivered in 16:9 and as a Short (9:16), with thumbnails for both and Hi
 
 **Ep 4, the story:** the Sankranti special. India is the home of sesame: charred seeds were found at Harappa, and sesame travelled west to Mesopotamia. Even the Sanskrit word for oil, तैल, comes from तिल. Jaggery is cane juice boiled and set. The ~2,000-year-old Charaka Samhita names गुड़, खांड and शर्करा, which became the English words sugar and candy, and in 647 CE China sent envoys to Magadha to learn sugar-making. Put together, they make तिळगूळ, तिलकुट, एळ्ळु-बेल्ला and तिल के लड्डू, a laddoo tradition going back to Harappa (Ep 3).
 
-**Uploading:** titles, descriptions, tags and pinned comments are in [YOUTUBE.md](YOUTUBE.md). For a Short, pick the thumbnail-card frame (~5.5 s) as the cover.
+**Uploading:** titles, descriptions, tags and pinned comments are in [YOUTUBE.md](YOUTUBE.md). For a Short, pick the opening thumbnail-card frame (~0.5 s) as the cover.
 
 Facts and sources: Ep 1 [source/FACTS.md](source/FACTS.md) · Ep 2 [source-ep2/FACTS.md](source-ep2/FACTS.md) · Ep 3 [source-ep3/FACTS.md](source-ep3/FACTS.md) · Ep 4 [source-ep4/FACTS.md](source-ep4/FACTS.md) · Plans: [Ep 1](source/TREATMENT.md) · [Ep 2](source-ep2/TREATMENT.md) · [Ep 3](source-ep3/TREATMENT.md) · [Ep 4](source-ep4/TREATMENT.md) · Credits: [source/CREDITS](source/CREDITS) · Rebuild: copy `source/` into a Lemo-Opuscar clone as `films/kv-food/`, then run `sh films/kv-food/build.sh` (it regenerates the voice and the intro from `logo_src.png`). Ep 2: copy `source-ep2/` as `films/kv-food2/` next to it (it reuses Ep 1's intro) and run `sh films/kv-food2/build.sh`; Ep 3 and Ep 4 likewise from `source-ep3/` and `source-ep4/` as `films/kv-food3/` and `films/kv-food4/`.

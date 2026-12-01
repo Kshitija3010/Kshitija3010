@@ -26,6 +26,6 @@ Finale: "बिना बिजली, बिना मशीन, फिर भ�
 
 Hindi subtitles: [dadi-ki-rasoi-tour.srt](dadi-ki-rasoi-tour.srt) · Upload kit: [YOUTUBE.md](YOUTUBE.md)
 
-Channel format, as in the other Kathaverse videos: Kathaverse intro (5 s) → thumbnail card (1.5 s) → the film, with the Kathaverse logo in the corner (in the black border outside the film gate) and an end card with the logo, a comment question and "फॉलो करें · Kathaverse".
+Channel format, as in the other Kathaverse videos: Kathaverse intro (5 s) → thumbnail card (1.5 s) → the film, with the Kathaverse logo in the corner (in the black border outside the film gate) and an end card with the logo, a comment question and "फॉलो करें · Kathaverse". The Short is a faster cut: no channel intro, a 1 s thumbnail-card opener, then the film at 1.2x speed (1:28).
 
 Plan: [source/TREATMENT.md](source/TREATMENT.md) · Credits: [source/CREDITS](source/CREDITS) · Rebuild: copy `source/` into a Lemo-Opuscar clone as `films/kv-rasoi/` and run `sh films/kv-rasoi/build.sh`.

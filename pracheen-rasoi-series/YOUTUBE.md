@@ -26,7 +26,7 @@
 
 ---
 
-**Short (9:16)**: `01-pehli-roti-shorts.mp4` (1:53). Pick the thumbnail-card frame (~5.5 s) as the cover.
+**Short (9:16)**: `01-pehli-roti-shorts.mp4` (1:30). Pick the opening thumbnail-card frame (~0.5 s) as the cover.
 
 **Short title:** दुनिया की पहली रोटी किसने बनाई? 🫓 #shorts #प्राचीनरसोई
 
@@ -60,7 +60,7 @@
 
 **Tags:** प्राचीन रसोई, सबसे पुरानी करी, हड़प्पा का खाना, फ़रमाना, हल्दी का इतिहास, oldest curry, Harappan curry, Farmana, Indus Valley food, food history hindi, Kathaverse
 
-**Short (9:16)**: `02-purani-curry-shorts.mp4`. Pick the thumbnail-card frame (~5.5 s) as the cover.
+**Short (9:16)**: `02-purani-curry-shorts.mp4`. Pick the opening thumbnail-card frame (~0.5 s) as the cover.
 
 **Short title:** दुनिया की सबसे पुरानी करी 🍛 4,500 साल पहले! #shorts #प्राचीनरसोई
 
@@ -94,7 +94,7 @@
 
 **Tags:** प्राचीन रसोई, हड़प्पा के लड्डू, 4600 साल पुराने लड्डू, बिंजोर, मूंग दाल लड्डू, Harappan laddoo, Indus Valley food, 4MSR Binjor, food history hindi, Kathaverse
 
-**Short (9:16)**: `03-harappa-laddoo-shorts.mp4`. Pick the thumbnail-card frame (~5.5 s) as the cover.
+**Short (9:16)**: `03-harappa-laddoo-shorts.mp4`. Pick the opening thumbnail-card frame (~0.5 s) as the cover.
 
 **Short title:** 4,600 साल पुराने लड्डू 🟡 हड़प्पा से! #shorts #प्राचीनरसोई
 
@@ -129,7 +129,7 @@
 
 **Tags:** तिल गुड़ के लड्डू, तिल के लड्डू, तिळगूळ, तिलकुट, ellu bella, मकर संक्रांति, गुड़ का इतिहास, sugar history india, Harappa sesame, प्राचीन रसोई, Kathaverse
 
-**Short (9:16)**: `04-til-gud-laddoo-shorts.mp4`. Pick the thumbnail-card frame (~5.5 s) as the cover.
+**Short (9:16)**: `04-til-gud-laddoo-shorts.mp4`. Pick the opening thumbnail-card frame (~0.5 s) as the cover.
 
 **Short title:** तिल-गुड़ के लड्डू 4,500 साल पुराने? 🟤🪁 #shorts #मकरसंक्रांति
 

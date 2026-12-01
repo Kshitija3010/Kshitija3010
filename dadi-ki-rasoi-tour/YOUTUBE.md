@@ -20,7 +20,7 @@
 
 ---
 
-**Short (9:16)**: `dadi-ki-rasoi-tour-shorts.mp4`. Pick the thumbnail-card frame (~5.5 s) as the cover.
+**Short (9:16)**: `dadi-ki-rasoi-tour-shorts.mp4`. Pick the opening thumbnail-card frame (~0.5 s) as the cover.
 
 **Short title:** दादी की रसोई का टूर 🏺 1930s कार्टून में! #shorts
 

@@ -16,6 +16,8 @@ Why does Makar Sankranti always fall on 14–15 January, when Diwali and Holi mo
 | Regular (16:9) | [▶ Video](makar-sankranti-16x9.mp4) | [16:9](makar-sankranti-16x9-thumbnail.jpg) |
 | Short (9:16) | [▶ Short](makar-sankranti-shorts.mp4) | [9:16](makar-sankranti-shorts-thumbnail.jpg) |
 
+The Short is a faster cut: no channel intro, a 1 s thumbnail-card opener, then the film at 1.2x speed with the voice pitch unchanged (1:48).
+
 Hindi subtitles: [makar-sankranti.srt](makar-sankranti.srt) · Upload kit: [YOUTUBE.md](YOUTUBE.md) · Facts and sources: [source/FACTS.md](source/FACTS.md) · Credits: [source/CREDITS](source/CREDITS)
 
 **Publish around 7–10 January**, when Sankranti searches start climbing. In 2027 Sankranti falls on 15 January (the Sun enters Makara after sunset on the 14th).
