@@ -1,0 +1,5 @@
+# प्राचीन रसोई · Ep 4 · तिल-गुड़ के लड्डू: Treatment
+
+Same channel format and style as Ep 1–3 (Tablet Sketch Explainer, Hindi, 16:9 + 9:16, Kathaverse intro, thumbnail card, corner logo, end card). It is the companion to the Makar Sankranti video, whose end card teases it.
+
+**Structure:** two ingredients meet. "तिल-गुड़ कितना पुराना?" → तिल: the plant with pods and flowers, a heap of seeds, the charred seeds of Harappa, "4,500+ साल", the map arrow India → Mesopotamia, तिल → तैल with an oil drop → गुड़: the process row (1 रस, 2 उबालो, 3 जमाओ), where the liquid is re-registered from green to amber and the block from amber to brown, with a swatch strip → the Charaka scroll: गुड़ · खांड · शर्करा, then शर्करा → sugar, खांड → candy → "सन 647: चीन → मगध, चीनी बनाना सीखने!" → तिल + गुड़ = three sesame-studded laddoos and their regional names → why winter (a snowflake, गर्मी + ताक़त, कैल्शियम, ऊर्जा) → the link back to Ep 3 → "तिल-गुड़ खाओ, मीठा-मीठा बोलो!" → the whole page → end card (next: पहली लिखी हुई रेसिपी).

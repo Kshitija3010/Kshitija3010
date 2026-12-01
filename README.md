@@ -49,9 +49,10 @@ Films I make with Lemo-Opuscar will appear here.
 |---|---|---|
 | **आकाश का नक्शा** · The Map of the Sky (Hindi, 2:06): the mysterious world of astrology, from Babylon to the 24° drift of the sky | Silkscreen Travel Poster | [▶ Watch](films/aakash-ka-naksha/aakash-ka-naksha.mp4) · [About](films/aakash-ka-naksha/) |
 | **Astroverse · राशियों की कहानी**: 12 episodes, one per rashi (Hindi, 1:38 each, Shorts and 16:9) | Silkscreen Travel Poster | [▶ All 12](astroverse-rashi-series/) |
-| **प्राचीन रसोई · The Ancient Kitchen** (Kathaverse): the world's oldest foods, Ep 1 दुनिया की पहली रोटी, Ep 2 4,500 साल पुरानी करी, Ep 3 हड़प्पा के लड्डू (Hindi, Shorts and 16:9) | Tablet Sketch Explainer | [▶ Series](pracheen-rasoi-series/) |
+| **प्राचीन रसोई · The Ancient Kitchen** (Kathaverse): the world's oldest foods, Ep 1 दुनिया की पहली रोटी, Ep 2 4,500 साल पुरानी करी, Ep 3 हड़प्पा के लड्डू, Ep 4 तिल-गुड़ के लड्डू (Hindi, Shorts and 16:9) | Tablet Sketch Explainer | [▶ Series](pracheen-rasoi-series/) |
 | **दादी की रसोई का टूर** (Kathaverse): Lotu-ram the brass lota tours a 100-year-old Indian kitchen where every tool is alive (Hindi, 1:50, Shorts and 16:9) | 1930s Rubber Hose Cartoon | [▶ Watch](dadi-ki-rasoi-tour/) |
 | **मकर संक्रांति: सूरज का राशि बदलना** (Kathaverse): why Sankranti stays on 14–15 January, उत्तरायण, the 21 December twist, and one festival with many names (Hindi, 2:15, Shorts and 16:9) | Silkscreen Travel Poster | [▶ Watch](makar-sankranti/) |
+| **तिल-गुड़ की सुबह** (Kathaverse): a calm anime cooking Short kit for Sankranti: shot list, video prompts, a finished soundtrack and an end slate | anime-cooking skill | [▶ Kit](til-gud-anime-short/) |
 
 <a href="films/aakash-ka-naksha/"><img src="films/aakash-ka-naksha/poster.jpg" alt="आकाश का नक्शा poster" width="600"></a>
 
