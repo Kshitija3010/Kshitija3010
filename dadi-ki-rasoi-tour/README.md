@@ -29,3 +29,5 @@ Hindi subtitles: [dadi-ki-rasoi-tour.srt](dadi-ki-rasoi-tour.srt) · Upload kit:
 Channel format, as in the other Kathaverse videos: Kathaverse intro (5 s) → thumbnail card (1.5 s) → the film, with the Kathaverse logo in the corner (in the black border outside the film gate) and an end card with the logo, a comment question and "फॉलो करें · Kathaverse". The Short is a faster cut: no channel intro, a 1 s thumbnail-card opener, then the film at 1.2x speed (1:28).
 
 Plan: [source/TREATMENT.md](source/TREATMENT.md) · Credits: [source/CREDITS](source/CREDITS) · Rebuild: copy `source/` into a Lemo-Opuscar clone as `films/kv-rasoi/` and run `sh films/kv-rasoi/build.sh`.
+
+**Instagram Reels (under 1 min):** `dadi-ki-rasoi-tour-reel.mp4` is a tighter cut of the Short: thumbnail-card opener, hook → key facts → payoff, then the end card, all at 1.2x (0:54). Cover: the first frame. Caption: reuse the Short description with #reels in place of #shorts.

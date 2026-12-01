@@ -23,3 +23,5 @@ Hindi subtitles: [makar-sankranti.srt](makar-sankranti.srt) · Upload kit: [YOUT
 **Publish around 7–10 January**, when Sankranti searches start climbing. In 2027 Sankranti falls on 15 January (the Sun enters Makara after sunset on the 14th).
 
 Rebuild: copy `source/` into a Lemo-Opuscar clone as `films/kv-sankranti/`, add the Kathaverse intro to `out/`, then run `sh films/kv-sankranti/build.sh`.
+
+**Instagram Reels (under 1 min):** `makar-sankranti-reel.mp4` is a tighter cut of the Short: thumbnail-card opener, hook → key facts → payoff, then the end card, all at 1.2x (0:58). Cover: the first frame. Caption: reuse the Short description with #reels in place of #shorts.
