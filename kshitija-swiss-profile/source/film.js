@@ -4,11 +4,11 @@
 // linearly and leaves the grid, landing as the award.
 import { lerp, snap, lin, steps, E8, E16, BEAT } from './ease.js';
 
-export const DUR = 57;
+export const DUR = 81;
 const C = { page: '#EEECE6', ink: '#111111', grid: '#D9D7CF', cell: '#E2E0D9', mute: '#77766F', rule: '#111111', sig: '#FF5A00', paper: '#F7F6F2' };
-const B = [0, 6, 11.5, 16.5, 24, 31.5, 38.5, 43.5, 49.5];        // scene starts; each hard pan lands on B[i] + .25
+const B = [0, 6, 11.5, 16.5, 24, 31.5, 38.5, 43.5, 49.5, 72.5];        // scene starts; each hard pan lands on B[i] + .25
 const PAN = .5;
-const LABELS = ['01  opening', '02  origin', '03  topper', '04  path', '05  proof', '06  award', '07  certified', '08  full circle', '09  contact'];
+const LABELS = ['01  opening', '02  origin', '03  topper', '04  path', '05  proof', '06  award', '07  certified', '08  full circle', '09  in their words', '10  contact'];
 
 let g, W, H, F, M, CW, GU, NCOL, S;
 const fx = i => M + i * (CW + GU);
@@ -89,7 +89,8 @@ const K = {
   award: 32.0, lift: 32.5, sub: 33.25, sq0: 33.75, fly: [34.25, 35.0], pause: [35.0, 35.5], land: 36.25,
   certs: 39.0, tiles: 39.25, certCap: 41.75,
   circ: 44.0, then: 44.5, line: [45.0, 46.0], now: 46.0, quote: 47.25,
-  name: 50.0, info: 51.5, stop: 55.5,
+  recs: 50.0, rec0: 50.75, recStep: 3.25, wall: 70.5,
+  name: 73.0, info: 74.5, stop: 79.5,
 };
 
 let T = {};
@@ -148,11 +149,11 @@ function build() {
     ? { title: { s: 'full circle', x: fx(0) - 4, y: 340, size: S.title, w: 800, t: K.circ },
         then: [fx(0), 480], now: [fx(0), 780], line: [fx(0), 660, W - 2 * M], sq: [fxr(5) - 64, 716, 64], big: 68,
         thenB: 'student', thenN: ['IIDE · topper'], nowB: 'mock interviewer', nowN: ['invited back by IIDE to interview', 'aspiring performance marketers'],
-        qs: [fx(0), 1090], q: [[fx(0), 1180, '“a rare combination of'], [fx(0), 1260, 'talent and hardwork.”']], qa: [fx(0), 1320], qsize: 66 }
+        qs: [fx(0), 1090], q: [[fx(0), 1170, '“From being a student here'], [fx(0), 1240, 'to taking mock interviews.'], [fx(0), 1310, 'Full circle moment!”']], qa: [fx(0), 1370], qsize: 58 }
     : { title: { s: 'full circle', x: fx(0) - 4, y: 220, size: S.title, w: 800, t: K.circ },
         then: [fx(0), 360], now: [fx(7), 360], line: [fx(0), 570, W - 2 * M], sq: [fx(7) - 88, 380, 56], big: 72,
         thenB: 'student', thenN: ['IIDE · topper'], nowB: 'mock interviewer', nowN: ['invited back by IIDE to interview', 'aspiring performance marketers'],
-        qs: [fx(0), 720], q: [[fx(0), 810, '“a rare combination of talent and hardwork.”']], qa: [fx(0), 862], qsize: 68 };
+        qs: [fx(0), 720], q: [[fx(0), 800, '“From being a student here to taking mock interviews.'], [fx(0), 870, 'Full circle moment!”']], qa: [fx(0), 922], qsize: 54 };
   // scene 7: contact
   T.g = v
     ? { n1: [fx(0) - 8, 760], n2: [fx(0) - 8, 930], ruleY: 1020,
@@ -331,11 +332,80 @@ function sceneH(t) {                           // full circle: student → back 
   const [qx, qy, qs] = h.sq, ps = snap(t, K.now, E8);
   if (ps > 0) { g.fillStyle = C.sig; g.fillRect(qx, qy, qs * ps, qs); }
   blk(h.now, 'now', h.nowB, h.nowN, K.now);
-  words(t, { s: 'in their words —', x: h.qs[0], y: h.qs[1], size: S.small, w: 500, col: C.mute, t: K.quote });
-  h.q.forEach(([x, y, s], i) => words(t, { s, x, y, size: h.qsize, w: 700, t: K.quote + BEAT / 2 + i * 1.0, step: BEAT / 4 }));
-  words(t, { s: '— mentor, IIDE', x: h.qa[0], y: h.qa[1], size: V() ? 24 : 22, w: 500, col: C.mute, t: K.quote + 3 * BEAT });
+  words(t, { s: 'in her words —', x: h.qs[0], y: h.qs[1], size: S.small, w: 500, col: C.mute, t: K.quote });
+  h.q.forEach(([x, y, s], i) => words(t, { s, x, y, size: h.qsize, w: 700, t: K.quote + BEAT / 2 + i * .5, step: E16 }));
+  words(t, { s: '— Kshitija, on LinkedIn', x: h.qa[0], y: h.qa[1], size: V() ? 24 : 22, w: 500, col: C.mute, t: K.quote + 1.5 + h.q.length * .25 });
 }
-const SCENES = [sceneA, sceneB, sceneT, sceneC, sceneD, sceneE, sceneF, sceneH, sceneG];
+// ---------------------------------------------------------------- 09 · in their words (LinkedIn recommendations; [keywords] get a black plate)
+const RECS = [
+  { q: 'consistently demonstrated [exceptional skill,] [dedication,] and [innovation]', n: 'Joy Pinto', r: 'Senior Director, Media.net', k: 'managed Kshitija directly' },
+  { q: 'she possesses the [maturity,] [resilience,] and [adaptability] required to thrive', n: 'Vani Parameswaran', r: 'Digital Marketing', k: 'worked with Kshitija on the same team' },
+  { q: 'time and again been an [all-rounder] … the whole team actually [follow her ideas]', n: 'Shambhavi Mangeshkar', r: 'Senior Manager, MSL India', k: 'studied together at IIDE' },
+  { q: 'she consistently gave [100% effort] to the team … always [willing to lend a hand]', n: 'Rahil Mulla', r: 'Senior Manager, Digital Business Growth, HDFC ERGO', k: 'studied together at IIDE' },
+  { q: 'one of those few people with the [hunger to learn!] … her [analytical thinking]', n: 'Chirag Parmar', r: 'Head of Marketing · Guest Lecturer (IIM-K)', k: 'was Kshitija’s teacher' },
+  { q: 'a rare combination of [talent and hardwork.] Her [research oriented approach]', n: 'Meherzad Karanjia', r: 'Former Chief Learning Officer', k: 'was Kshitija’s mentor' },
+];
+const KEYW = ['exceptional skill', 'dedication', 'innovation', 'maturity', 'resilience', 'adaptability', 'all-rounder', 'follows her ideas', '100% effort', 'lends a hand', 'hunger to learn', 'analytical thinking', 'talent', 'hardwork', 'research oriented'];
+function quote(t, src, x, y, size, maxW, lh, t0) {      // word-by-word reveal; [bracketed] runs get an ink plate, text in page colour
+  const toks = []; let hi = false;
+  src.split(' ').forEach(w => {
+    let a = w, pre = '';
+    if (a.startsWith('“[')) { pre = '“'; a = a.slice(2); hi = true; } else if (a.startsWith('[')) { hi = true; a = a.slice(1); }
+    let end = false; const m = a.match(/\](”?)$/); if (m) { end = true; a = a.slice(0, -m[0].length) + m[1]; }
+    toks.push({ s: pre + a, hi }); if (end) hi = false;
+  });
+  font(700, size); const sp = tw(' ');
+  let cx = x, cy = y; toks.forEach(k => { const w = tw(k.s); if (cx + w > x + maxW && cx > x) { cx = x; cy += lh; } k.x = cx; k.y = cy; k.w = w; cx += w + sp; });
+  toks.forEach((k, i) => {
+    const tk = t0 + i * E16, p = snap(t, tk, E16); if (p <= 0) return;
+    if (k.hi) {
+      const pp = snap(t, tk + E8, E8), nx = toks[i + 1], join = nx && nx.hi && nx.y === k.y ? sp : 0;
+      g.fillStyle = C.ink; g.fillRect(k.x - 8, k.y - size * .82, (k.w + 16 + join) * pp, size * 1.08);
+      font(700, size); g.fillStyle = pp > .5 ? C.page : C.ink; reveal(k.s, k.x, k.y, size, p);
+    } else { font(700, size); g.fillStyle = C.ink; reveal(k.s, k.x, k.y, size, p); }
+  });
+  return toks.length;
+}
+function sceneR(t) {
+  const v = V();
+  words(t, { s: 'in their words', x: fx(0) - 4, y: v ? 340 : 220, size: S.title, w: 800, t: K.recs });
+  words(t, { s: '6 LinkedIn recommendations', x: v ? fx(0) : fx(7), y: v ? 400 : 214, size: S.cap, w: 500, col: C.mute, t: K.recs + BEAT });
+  const qx = fx(0), qy = v ? 600 : 400, qs = v ? 54 : 62, qw = v ? W - 2 * M : fxr(9) - fx(0), lh = v ? 72 : 82;
+  const ny = v ? 1130 : 790;
+  RECS.forEach((r, i) => {
+    const t0 = K.rec0 + i * K.recStep, t1 = t0 + K.recStep - E8;
+    if (t < t0 - E16 || t >= t1 + 2 * E8) return;
+    knife(t, t1, [qx, qy - qs - 50, W - 2 * M, ny + 110 - (qy - qs - 50)], () => {
+      words(t, { s: String(i + 1).padStart(2, '0') + ' / 06', x: qx, y: qy - qs - (v ? 40 : 36), size: S.note + 2, w: 600, col: C.mute, t: t0 });
+      const n = quote(t, '“' + r.q + '”', qx, qy, qs, qw, lh, t0);
+      const tn = t0 + Math.min(n * E16, 1.0) + E8;
+      const rp = lin(t, tn - E8, tn); if (rp > 0) { g.fillStyle = C.ink; g.fillRect(qx, ny - (v ? 62 : 58), 64 * rp, 4); }
+      words(t, { s: r.n, x: qx, y: ny, size: v ? 50 : 54, w: 800, t: tn, step: E8 });
+      words(t, { s: r.r, x: qx, y: ny + (v ? 46 : 46), size: 24, w: 500, t: tn + E8, step: E16 / 2 });
+      words(t, { s: r.k, x: qx, y: ny + (v ? 80 : 78), size: 22, w: 400, col: C.mute, t: tn + 2 * E8, step: E16 / 2 });
+    });
+  });
+  const py = v ? 1640 : 1000, ps = v ? 22 : 18;         // progress: six squares, the current one is the signal
+  if (t < K.wall) for (let i = 0; i < 6; i++) {
+    const t0 = K.rec0 + i * K.recStep, x = fx(0) + i * (ps + 10), a = snap(t, K.rec0 - E8 + i * E16, E8); if (a <= 0) continue;
+    g.fillStyle = t >= t0 && t < t0 + K.recStep ? C.sig : t >= t0 ? C.ink : C.cell; g.fillRect(x, py - ps, ps * a, ps);
+  }
+  if (t >= K.wall - E16) {                               // the wall: every keyword at once, ink plates, flush left
+    const ks = v ? 40 : 46, gap = v ? 14 : 16; let x = fx(0), y = v ? 620 : 420;
+    font(700, ks);
+    KEYW.forEach((k, i) => {
+      font(700, ks); const w = tw(k) + 28; if (x + w > W - M) { x = fx(0); y += ks * 1.5 + gap; }
+      const p = snap(t, K.wall + i * E16, E8);
+      if (p > 0) { g.fillStyle = C.ink; g.fillRect(x, y - ks * .9, w * p, ks * 1.25); g.save(); g.beginPath(); g.rect(x, y - ks * .9, w * p, ks * 1.25); g.clip(); font(700, ks); g.fillStyle = C.page; g.fillText(k, x + 14, y); g.restore(); }
+      x += w + gap;
+    });
+    const names = ['Joy Pinto', 'Vani Parameswaran', 'Shambhavi Mangeshkar', 'Rahil Mulla', 'Chirag Parmar', 'Meherzad Karanjia'];
+    const lines = v ? [names.slice(0, 3).join(' · '), names.slice(3).join(' · ')] : [names.join(' · ')];
+    lines.forEach((l, i) => words(t, { s: l, x: fx(0), y: y + (v ? 110 : 110) + i * 34, size: v ? 22 : 24, w: 600, t: K.wall + 1.0 + i * .25, step: E16 / 2 }));
+  }
+}
+const SCENES = [sceneA, sceneB, sceneT, sceneC, sceneD, sceneE, sceneF, sceneH, sceneR, sceneG];
+
 
 // ---------------------------------------------------------------- frame furniture
 function grid(t) {
@@ -392,6 +462,10 @@ export function events() {
   A(K.sq0 + E8, 'block'); A(K.fly[0], 'glide', { t1: K.land - E8, p0: K.pause[0], p1: K.pause[1] }); A(K.land, 'land'); A(K.land + BEAT, 'clackbig'); A(K.land + 1.5 * BEAT, 'clackbig');
   run(T.f.title, true); CERTS.forEach((_, i) => A(K.tiles + i * E16 * 1.5, 'snap', { n: i }));
   A(K.name, 'clackbig'); A(K.name + BEAT, 'clackbig'); A(K.name + 2 * BEAT, 'land'); T.g.info.forEach((_, i) => A(K.info + i * BEAT / 2, 'clack'));
-  run(T.h.title, true); A(K.then, 'clack'); A(K.line[0], 'pen', { dur: K.line[1] - K.line[0] }); A(K.now, 'land'); A(K.quote + BEAT / 2, 'clack'); A(K.stop, 'stop');
+  run(T.h.title, true); A(K.then, 'clack'); A(K.line[0], 'pen', { dur: K.line[1] - K.line[0] }); A(K.now, 'land'); A(K.quote + BEAT / 2, 'clack');
+  run({ s: 'in their words', t: K.recs }, true);
+  RECS.forEach((r, i) => { const t0 = K.rec0 + i * K.recStep; A(t0, 'clack'); let n = 0; r.q.split(' ').forEach((w, k) => { if (w.startsWith('[')) A(t0 + (k + 1) * E16 + E8, 'stamp'); n++; }); A(t0 + Math.min((n + 1) * E16, 1.0) + E8, 'clackbig'); A(t0 + K.recStep - E8, 'knife'); });
+  KEYW.forEach((_, i) => A(K.wall + i * E16, 'snap', { n: i }));
+  A(K.stop, 'stop');
   return ev.sort((a, b) => a.t - b.t);
 }
