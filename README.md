@@ -53,6 +53,7 @@ Films I make with Lemo-Opuscar will appear here.
 | **दादी की रसोई का टूर** (Kathaverse): Lotu-ram the brass lota tours a 100-year-old Indian kitchen where every tool is alive (Hindi, 1:50, Shorts and 16:9) | 1930s Rubber Hose Cartoon | [▶ Watch](dadi-ki-rasoi-tour/) |
 | **मकर संक्रांति: सूरज का राशि बदलना** (Kathaverse): why Sankranti stays on 14–15 January, उत्तरायण, the 21 December twist, and one festival with many names (Hindi, 2:15, Shorts and 16:9) | Silkscreen Travel Poster | [▶ Watch](makar-sankranti/) |
 | **तिल-गुड़ की सुबह** (Kathaverse): a calm anime cooking Short kit for Sankranti: shot list, video prompts, a finished soundtrack and an end slate | anime-cooking skill | [▶ Kit](til-gud-anime-short/) |
+| **Kshitija Chavan · profile**: a 40 s personal intro, from chemistry to media planning, music only (16:9 and 9:16) | Swiss Motion Graphics | [▶ Watch](kshitija-swiss-profile/) |
 
 <a href="films/aakash-ka-naksha/"><img src="films/aakash-ka-naksha/poster.jpg" alt="आकाश का नक्शा poster" width="600"></a>
 
