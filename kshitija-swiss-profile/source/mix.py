@@ -10,7 +10,7 @@ from sfx import SR, t_, env_exp, bp, lp, hp, noise, norm, add
 
 rng = np.random.default_rng(7); S.seed(7)
 ev = json.load(open(os.path.join(HERE, 'events.json')))['ev']
-DUR = 40.0; N = int(DUR * SR) + SR
+DUR = 53.0; N = int(DUR * SR) + SR
 BEAT = .5; E8 = .25; E16 = .125
 E = {e['type']: e for e in ev}
 GLIDE = E['glide']; LAND = E['land']['t']; STOP = E['stop']['t']
@@ -36,24 +36,23 @@ for i in range(int(STOP / E8)):          # hats (eighths) from the first big wor
 for i in range(int(STOP / BEAT)):        # kick from scene 2, backbeat from scene 3, bass eighths from scene 2
     t = i * BEAT
     if t >= 6.0 and not off(t): add(mus, S.hit('bass_drum', None, .9), t, .9)
-    if t >= 12.0 and i % 2 == 1 and not off(t) and t < 32: add(mus, S.hit('claps', None, .6), t, .35, pan=-.1)
+    if t >= 13.0 and i % 2 == 1 and not off(t) and t < 42: add(mus, S.hit('claps', None, .6), t, .35, pan=-.1)
 for i in range(int(STOP / E8)):
     t = i * E8
     if t >= 6.0 and not off(t):
         root, _ = chord(t); add(mus, S.note('electric_bass', root - 24 + (12 if i % 4 == 3 else 0), .2, .75), t, .7)
 add(mus, S.note('electric_bass', chord(OFF0)[0] - 24, OFF1 - OFF0, .6, release=.2), OFF0, .55)   # one held bass note under the exception
-for t0 in (0.0, 6.25, 12.25, 22.25, 32.25):                       # a vibraphone chord marks each scene
+for t0 in [e['t'] for e in ev if e['type'] == 'scene']:                       # a vibraphone chord marks each scene
     _, tri = chord(t0)
     for p in tri: add(mus, S.note('vibraphone', p + 12, 1.6, .5), t0, .25, pan=.2)
 # the exception sings: a sine glide that follows the square (rises, holds on the pause, lands a fifth up)
 g0, g1 = GLIDE['t'], GLIDE['t1']; n = int((g1 - g0 + .3) * SR); tt = np.arange(n) / SR
-pause = (27.75 - g0, 28.25 - g0)
+pause = (GLIDE['p0'] - g0, GLIDE['p1'] - g0)
 fr = np.where(tt < pause[0], 440 + 220 * tt / pause[0], np.where(tt < pause[1], 660, 660 + 220 * (tt - pause[1]) / (g1 - g0 - pause[1])))
 fr = np.minimum(fr, 880)
 sine = np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.minimum(1, tt / .05) * np.minimum(1, np.maximum(0, (g1 - g0 + .3 - tt)) / .1)
 add(mus, sine * .5, g0, .16)
 for p in [69, 76, 81]: add(mus, S.note('glockenspiel', p, .8, .6), LAND, .3)       # the landing
-for p in [57, 60, 64, 69]: add(mus, S.note('vibraphone', p + 12, 1.4, .55), STOP, .35)   # end chord after the hard stop
 mus[int(STOP * SR):] *= 0;
 for p in [57, 64, 69, 72]: add(mus, S.note('vibraphone', p, 1.4, .55), STOP, .35)
 
@@ -88,6 +87,7 @@ for e in ev:
     elif ty == 'knife': x = knife(); add(fol, x, t + .25 - len(x) / SR, .2)
     elif ty == 'snap': add(fol, block(), t, .1); add(mus, S.note('xylophone', PENTA[e['n'] % 8], .15, .45), t, .22, pan=.15)   # each plan cell is a note
     elif ty == 'land': add(fol, thump(), t, .4)
+    elif ty == 'stamp': add(fol, thump(), t, .25); add(fol, block(), t, .2)
 
 mix = mus * .85 + fol
 mix = mix[:int(DUR * SR)]
