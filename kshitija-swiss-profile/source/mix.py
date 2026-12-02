@@ -10,7 +10,7 @@ from sfx import SR, t_, env_exp, bp, lp, hp, noise, norm, add
 
 rng = np.random.default_rng(7); S.seed(7)
 ev = json.load(open(os.path.join(HERE, 'events.json')))['ev']
-DUR = 53.0; N = int(DUR * SR) + SR
+DUR = 57.0; N = int(DUR * SR) + SR
 BEAT = .5; E8 = .25; E16 = .125
 E = {e['type']: e for e in ev}
 GLIDE = E['glide']; LAND = E['land']['t']; STOP = E['stop']['t']
@@ -36,7 +36,7 @@ for i in range(int(STOP / E8)):          # hats (eighths) from the first big wor
 for i in range(int(STOP / BEAT)):        # kick from scene 2, backbeat from scene 3, bass eighths from scene 2
     t = i * BEAT
     if t >= 6.0 and not off(t): add(mus, S.hit('bass_drum', None, .9), t, .9)
-    if t >= 13.0 and i % 2 == 1 and not off(t) and t < 42: add(mus, S.hit('claps', None, .6), t, .35, pan=-.1)
+    if t >= 13.0 and i % 2 == 1 and not off(t) and t < 49.5: add(mus, S.hit('claps', None, .6), t, .35, pan=-.1)
 for i in range(int(STOP / E8)):
     t = i * E8
     if t >= 6.0 and not off(t):

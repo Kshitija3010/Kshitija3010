@@ -4,11 +4,11 @@
 // linearly and leaves the grid, landing as the award.
 import { lerp, snap, lin, steps, E8, E16, BEAT } from './ease.js';
 
-export const DUR = 53;
+export const DUR = 57;
 const C = { page: '#EEECE6', ink: '#111111', grid: '#D9D7CF', cell: '#E2E0D9', mute: '#77766F', rule: '#111111', sig: '#FF5A00', paper: '#F7F6F2' };
-const B = [0, 6, 13, 21, 29, 36, 42];        // scene starts; each hard pan lands on B[i] + .25
+const B = [0, 6, 11.5, 16.5, 24, 31.5, 38.5, 43.5, 49.5];        // scene starts; each hard pan lands on B[i] + .25
 const PAN = .5;
-const LABELS = ['01  opening', '02  origin', '03  path', '04  proof', '05  award', '06  certified', '07  contact'];
+const LABELS = ['01  opening', '02  origin', '03  topper', '04  path', '05  proof', '06  award', '07  certified', '08  full circle', '09  contact'];
 
 let g, W, H, F, M, CW, GU, NCOL, S;
 const fx = i => M + i * (CW + GU);
@@ -82,12 +82,14 @@ const CERTS = [
 
 const K = {
   dot: .5, gridA: 1.0, small1: 2.25, big1: 3.5,
-  num: 7.25, b1: 7.75, cut: 9.5, roll: 10.0, b2: 10.25, top1: 11.75, top2: 12.25,
-  path: 13.5, row0: 14.25, rowStep: 1.25, nowGrow: [19.25, 20.75],
-  proof: 21.5, st: [22.0, 24.0, 26.0], stCut: [23.5, 25.5], cells: 26.25,
-  award: 29.5, lift: 30.0, sub: 31.0, sq0: 31.5, fly: [32.0, 32.75], pause: [32.75, 33.25], land: 34.0,
-  certs: 36.5, tiles: 37.0, certCap: 40.0,
-  name: 42.5, info: 44.25, quote: 46.25, stop: 51.5,
+  num: 7.25, b1: 7.75, cut: 8.75, roll: 9.0, b2: 9.25,
+  top: 12.25, topSq: 13.0, top1: 13.5, top2: 14.25, topCap: 15.0,
+  path: 17.0, row0: 17.75, rowStep: 1.1, nowGrow: [22.15, 23.5],
+  proof: 24.5, st: [25.0, 26.75, 28.5], stCut: [26.25, 28.0], cells: 28.75,
+  award: 32.0, lift: 32.5, sub: 33.25, sq0: 33.75, fly: [34.25, 35.0], pause: [35.0, 35.5], land: 36.25,
+  certs: 39.0, tiles: 39.25, certCap: 41.75,
+  circ: 44.0, then: 44.5, line: [45.0, 46.0], now: 46.0, quote: 47.25,
+  name: 50.0, info: 51.5, stop: 55.5,
 };
 
 let T = {};
@@ -109,7 +111,6 @@ function build() {
           { s: '& Media', x: bx, y: by + 172, size: S.mid * (v ? .82 : .78), w: 700, t: K.b2 + 1.5 * BEAT },
           { s: 'Diploma · IIDE, Indian Institute of Digital Education · 2021', x: bx, y: by + 240, size: v ? 21 : S.cap, w: 500, t: K.b2 + 2.5 * BEAT, step: E16 / 2 }],
     ruleY1: by + 126, ruleY2: by + 200, bw, box1: [bx, by - 50, bw, 240],
-    plates: [[bx, by + 320, 'TOPPER', 'Post Graduation Programme in Digital Marketing', K.top1], [bx, by + 392, 'TOPPER', 'CRM & Marketing Automation · Nov 2022', K.top2]],
     cap: { s: 'chemistry → media: analytical thinking, applied', x: fx(0), y: v ? 1690 : 1000, size: S.cap, w: 500, col: C.mute, t: K.b1 + 3 * BEAT },
   };
   T.c = v
@@ -135,17 +136,30 @@ function build() {
   T.f = v
     ? { title: { s: '11 certifications', x: fx(0) - 4, y: 340, size: S.title * .86, w: 800, t: K.certs }, cols: 2, x0: fx(0), y0: 470, w: (W - 2 * M - 16) / 2, h: 150, gap: 16 }
     : { title: { s: '11 certifications', x: fx(0) - 4, y: 220, size: S.title, w: 800, t: K.certs }, cols: 4, x0: fx(0), y0: 290, w: (W - 2 * M - 3 * 16) / 4, h: 170, gap: 16 };
-  T.f.cap = v
-    ? [{ s: 'LinkedIn skill assessments passed: Google Ads, SEO', x: fx(0), y: 1640, size: 22, w: 500, col: C.mute, t: K.certCap, step: E16 / 2 },
-       { s: 'invited back by IIDE to run mock interviews', x: fx(0), y: 1690, size: 22, w: 500, col: C.mute, t: K.certCap + BEAT, step: E16 / 2 }]
-    : [{ s: 'LinkedIn skill assessments passed: Google Ads, SEO · invited back by IIDE to run mock interviews for aspiring performance marketers', x: fx(0), y: 1000, size: S.cap, w: 500, col: C.mute, t: K.certCap, step: E16 / 2 }];
+  T.f.cap = [{ s: 'plus LinkedIn skill assessments passed: Google Ads, SEO', x: fx(0), y: v ? 1690 : 1000, size: v ? 22 : S.cap, w: 500, col: C.mute, t: K.certCap, step: E16 / 2 }];
+  // scene 3: topper
+  T.t = v
+    ? { word: [fx(0) - 8, 760], size: 236, sq: [fx(0), 420, 72], rows: [[980, '01', 'Post Graduation Programme', 'in Digital Marketing · IIDE', K.top1], [1200, '02', 'CRM & Marketing Automation', 'IIDE · certificate of achievement · Nov 2022', K.top2]],
+        cap: { s: '“In it to win it.” — written on the graduation cap', x: fx(0), y: 1690, size: 22, w: 500, col: C.mute, t: K.topCap, step: E16 / 2 } }
+    : { word: [fx(0) - 14, 560], size: 330, sq: [fx(0), 150, 64], rows: [[700, '01', 'Post Graduation Programme in Digital Marketing', 'IIDE · topper', K.top1], [840, '02', 'CRM & Marketing Automation', 'IIDE · certificate of achievement · Nov 2022', K.top2]],
+        cap: { s: '“In it to win it.” — written on the graduation cap', x: fx(0), y: 1000, size: S.cap, w: 500, col: C.mute, t: K.topCap, step: E16 / 2 } };
+  // scene 8: full circle
+  T.h = v
+    ? { title: { s: 'full circle', x: fx(0) - 4, y: 340, size: S.title, w: 800, t: K.circ },
+        then: [fx(0), 480], now: [fx(0), 780], line: [fx(0), 660, W - 2 * M], sq: [fxr(5) - 64, 716, 64], big: 68,
+        thenB: 'student', thenN: ['IIDE · topper'], nowB: 'mock interviewer', nowN: ['invited back by IIDE to interview', 'aspiring performance marketers'],
+        qs: [fx(0), 1090], q: [[fx(0), 1180, '“a rare combination of'], [fx(0), 1260, 'talent and hardwork.”']], qa: [fx(0), 1320], qsize: 66 }
+    : { title: { s: 'full circle', x: fx(0) - 4, y: 220, size: S.title, w: 800, t: K.circ },
+        then: [fx(0), 360], now: [fx(7), 360], line: [fx(0), 570, W - 2 * M], sq: [fx(7) - 88, 380, 56], big: 72,
+        thenB: 'student', thenN: ['IIDE · topper'], nowB: 'mock interviewer', nowN: ['invited back by IIDE to interview', 'aspiring performance marketers'],
+        qs: [fx(0), 720], q: [[fx(0), 810, '“a rare combination of talent and hardwork.”']], qa: [fx(0), 862], qsize: 68 };
   // scene 7: contact
   T.g = v
-    ? { n1: [fx(0) - 8, 600], n2: [fx(0) - 8, 770], ruleY: 860,
-        info: [[fx(0), 930, 'Digital Planning Manager', 'Omnicom Media · Mumbai'], [fx(0), 1040, 'media planning · performance marketing', 'programmatic & DV360 · analytics'], [fx(0), 1150, 'linkedin.com/in/kshitijavchavan', 'open to conversations']],
+    ? { n1: [fx(0) - 8, 760], n2: [fx(0) - 8, 930], ruleY: 1020,
+        info: [[fx(0), 1090, 'Digital Planning Manager', 'Omnicom Media · Mumbai'], [fx(0), 1200, 'media planning · performance marketing', 'programmatic & DV360 · analytics'], [fx(0), 1310, 'linkedin.com/in/kshitijavchavan', 'open to conversations']],
         qs: [fx(0), 1330], q: [[fx(0), 1420, '“a rare combination of'], [fx(0), 1500, 'talent and hardwork.”']], qa: [fx(0), 1560], qsize: 66 }
-    : { n1: [fx(0) - 10, 360], n2: [fx(0) - 10, 560], ruleY: 650,
-        info: [[fx(0), 710, 'Digital Planning Manager', 'Omnicom Media · Mumbai'], [fx(4), 710, 'media planning · performance marketing', 'programmatic & DV360 · analytics'], [fx(8), 710, 'linkedin.com/in/kshitijavchavan', 'open to conversations']],
+    : { n1: [fx(0) - 10, 470], n2: [fx(0) - 10, 680], ruleY: 780,
+        info: [[fx(0), 850, 'Digital Planning Manager', 'Omnicom Media · Mumbai'], [fx(4), 850, 'media planning · performance marketing', 'programmatic & DV360 · analytics'], [fx(8), 850, 'linkedin.com/in/kshitijavchavan', 'open to conversations']],
         qs: [fx(0), 870], q: [[fx(0), 950, '“a rare combination of talent and hardwork.”']], qa: [fx(0), 1000], qsize: 64 };
 }
 
@@ -179,7 +193,6 @@ function sceneB(t) {
   if (p > 0) { g.fillStyle = C.sig; g.fillRect(qx, qy, qs * p, qs); }
   knife(t, K.cut, T.b.box1, () => { T.b.one.forEach(o => words(t, o)); rule(t, T.b.box1[0], T.b.ruleY1, T.b.bw, K.b1 + 2 * BEAT, BEAT / 2); });
   if (t > K.b2 - E16) { T.b.two.forEach(o => words(t, o)); rule(t, T.b.box1[0], T.b.ruleY2, T.b.bw, K.b2 + 2 * BEAT, BEAT / 2); }
-  T.b.plates.forEach(pl => plate(t, pl));
   rule(t, fx(0), T.b.cap.y - (V() ? 44 : 38), W - 2 * M, T.b.cap.t - E8, BEAT); words(t, T.b.cap);
 }
 function sceneC(t) {
@@ -289,11 +302,40 @@ function sceneG(t) {
     words(t, { s: a, x, y, size: V() ? 30 : 26, w: 700, t: K.info + i * BEAT / 2 });
     words(t, { s: b, x, y: y + (V() ? 40 : 36), size: V() ? 24 : 21, w: 400, col: C.mute, t: K.info + i * BEAT / 2 + E8 });
   });
-  words(t, { s: 'in their words —', x: e.qs[0], y: e.qs[1], size: S.small, w: 500, col: C.mute, t: K.quote });
-  e.q.forEach(([x, y, s], i) => words(t, { s, x, y, size: e.qsize, w: 700, t: K.quote + BEAT + i * 1.25, step: BEAT / 4 }));
-  words(t, { s: '— mentor, IIDE', x: e.qa[0], y: e.qa[1] + (V() ? 0 : 0), size: V() ? 24 : 22, w: 500, col: C.mute, t: K.quote + 3.5 * BEAT });
 }
-const SCENES = [sceneA, sceneB, sceneC, sceneD, sceneE, sceneF, sceneG];
+function sceneT(t) {                           // TOPPER: the word fills the page; the square is the trophy mark
+  const o = T.t, [qx, qy, qs] = o.sq, p = snap(t, K.topSq, E8);
+  if (p > 0) { g.save(); g.beginPath(); g.rect(qx, qy, qs, qs); g.clip(); g.fillStyle = C.sig; g.fillRect(qx, qy + (1 - p) * qs, qs, qs); g.restore(); }
+  font(800, o.size); g.letterSpacing = `${(-o.size * .03).toFixed(1)}px`;
+  const cl = steps(t, K.top - E8, K.top + 5 * E8, 6);
+  if (cl > 0) { g.save(); g.beginPath(); g.rect(o.word[0] - 20, o.word[1] - o.size * .74, W, o.size * .76); g.clip(); g.fillStyle = C.ink; g.fillText('TOPPER', o.word[0], o.word[1] + (1 - cl) * o.size * .8); g.restore(); }
+  o.rows.forEach(([y, n, a, b, t0]) => {
+    rule(t, fx(0), y - (V() ? 70 : 64), W - 2 * M, t0 - E8, BEAT / 2);
+    words(t, { s: n, x: fx(0), y, size: V() ? 26 : 26, w: 600, col: C.mute, t: t0 });
+    const x = fx(0) + (V() ? 70 : CW + GU);
+    words(t, { s: a, x, y, size: V() ? 40 : 48, w: 700, t: t0 + E16, step: E16 });
+    words(t, { s: b, x, y: y + (V() ? 46 : 46), size: V() ? 22 : 24, w: 400, col: C.mute, t: t0 + 2 * E8, step: E16 / 2 });
+  });
+  rule(t, fx(0), o.cap.y - (V() ? 44 : 38), W - 2 * M, o.cap.t - E8, BEAT); words(t, o.cap);
+}
+function sceneH(t) {                           // full circle: student → back at IIDE as the interviewer
+  const h = T.h; words(t, h.title);
+  const blk = ([x, y], lab, big, notes, t0) => {
+    words(t, { s: lab, x, y, size: S.small, w: 500, col: C.mute, t: t0 });
+    words(t, { s: big, x, y: y + h.big * 1.1, size: h.big, w: 800, t: t0 + E8, step: E8 });
+    notes.forEach((n, i) => words(t, { s: n, x, y: y + h.big * 1.1 + 44 + i * 30, size: V() ? 22 : 22, w: 400, col: C.mute, t: t0 + 2 * E8 + i * E16, step: E16 / 2 }));
+  };
+  blk(h.then, 'then', h.thenB, h.thenN, K.then);
+  const [lx, ly, lw] = h.line, p = lin(t, K.line[0], K.line[1]);    // the line drawn from then to now
+  if (p > 0) { g.fillStyle = C.ink; g.fillRect(lx, ly, lw * p, 3); }
+  const [qx, qy, qs] = h.sq, ps = snap(t, K.now, E8);
+  if (ps > 0) { g.fillStyle = C.sig; g.fillRect(qx, qy, qs * ps, qs); }
+  blk(h.now, 'now', h.nowB, h.nowN, K.now);
+  words(t, { s: 'in their words —', x: h.qs[0], y: h.qs[1], size: S.small, w: 500, col: C.mute, t: K.quote });
+  h.q.forEach(([x, y, s], i) => words(t, { s, x, y, size: h.qsize, w: 700, t: K.quote + BEAT / 2 + i * 1.0, step: BEAT / 4 }));
+  words(t, { s: '— mentor, IIDE', x: h.qa[0], y: h.qa[1], size: V() ? 24 : 22, w: 500, col: C.mute, t: K.quote + 3 * BEAT });
+}
+const SCENES = [sceneA, sceneB, sceneT, sceneC, sceneD, sceneE, sceneF, sceneH, sceneG];
 
 // ---------------------------------------------------------------- frame furniture
 function grid(t) {
@@ -342,7 +384,7 @@ export function events() {
   for (let i = 1; i < B.length; i++) A(B[i] + .25 - PAN, 'slide');
   for (let k = 0; k < 4; k++) A(K.num - E8 + k * E8, 'thunk');
   A(K.b1, 'block'); T.b.one.forEach((o, i) => run(o, i === 1)); A(K.cut, 'knife'); A(K.roll + BEAT / 2, 'thunk'); T.b.two.forEach((o, i) => run(o, i === 1 || i === 2));
-  A(K.top1, 'stamp'); A(K.top2, 'stamp');
+  for (let k = 0; k < 6; k++) A(K.top - E8 + k * E8, 'thunk'); A(K.topSq, 'land'); A(K.top1, 'stamp'); A(K.top2, 'stamp');
   run(T.c.title, true); ROLES.forEach((r, i) => { const t0 = K.row0 + i * K.rowStep; A(t0, 'clack'); A(t0, 'pen', { dur: r.now ? K.nowGrow[1] - t0 : Math.max(.25, (r.b - r.a) / 20) }); });
   run(T.d.title, true); K.st.forEach(t0 => { for (let k = 0; k < 4; k++) A(t0 - E8 + k * E8, 'thunk'); }); K.stCut.forEach(tc => A(tc, 'knife'));
   for (let i = 0; i < 89; i += 4) A(K.cells + i * (1.25 / 89), 'snap', { n: i / 4 });
@@ -350,6 +392,6 @@ export function events() {
   A(K.sq0 + E8, 'block'); A(K.fly[0], 'glide', { t1: K.land - E8, p0: K.pause[0], p1: K.pause[1] }); A(K.land, 'land'); A(K.land + BEAT, 'clackbig'); A(K.land + 1.5 * BEAT, 'clackbig');
   run(T.f.title, true); CERTS.forEach((_, i) => A(K.tiles + i * E16 * 1.5, 'snap', { n: i }));
   A(K.name, 'clackbig'); A(K.name + BEAT, 'clackbig'); A(K.name + 2 * BEAT, 'land'); T.g.info.forEach((_, i) => A(K.info + i * BEAT / 2, 'clack'));
-  A(K.quote + BEAT, 'clack'); A(K.stop, 'stop');
+  run(T.h.title, true); A(K.then, 'clack'); A(K.line[0], 'pen', { dur: K.line[1] - K.line[0] }); A(K.now, 'land'); A(K.quote + BEAT / 2, 'clack'); A(K.stop, 'stop');
   return ev.sort((a, b) => a.t - b.t);
 }
